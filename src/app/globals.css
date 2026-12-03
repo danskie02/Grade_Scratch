@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+:root {
+  --felt: #0f4a3c;
+  --felt-mid: #176b56;
+  --felt-deep: #082f27;
+  --accent: #2ec4a0;
+  --accent-hot: #ff7a59;
+  --ticket: #f8faf8;
+  --ticket-shade: #e8f0eb;
+  --reveal: #fff3bf;
+  --reveal-edge: #f0c94d;
+  --gold: #e6b84d;
+  --gold-deep: #c4922a;
+  --ink: #0f1f1a;
+  --ink-muted: #4a635a;
+  --ink-faint: #c5d4cc;
+  --mist: #d9ece4;
+  --surface-glow: rgba(46, 196, 160, 0.18);
+  --background: var(--felt);
+  --foreground: var(--ticket);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+body {
+  background-color: var(--felt-deep);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(46, 196, 160, 0.28), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(230, 184, 77, 0.18), transparent 50%),
+    radial-gradient(circle at 50% 120%, rgba(255, 122, 89, 0.12), transparent 45%),
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.015) 10px,
+      rgba(255, 255, 255, 0.015) 11px
+    ),
+    linear-gradient(165deg, var(--felt-mid) 0%, var(--felt) 42%, var(--felt-deep) 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, var(--gold) 0%, var(--gold-deep) 100%);
+  color: var(--felt-deep);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 8px 20px rgba(8, 47, 39, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.ticket-shell {
+  border-radius: 1.15rem;
+  border: 1px solid rgba(230, 184, 77, 0.55);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, transparent 32%),
+    linear-gradient(135deg, #ffffff 0%, var(--ticket) 55%, #eef6f1 100%);
+  color: var(--ink);
+  padding: 1.5rem;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+    0 28px 70px rgba(8, 47, 39, 0.38),
+    0 2px 0 rgba(230, 184, 77, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-shell {
+  overflow: visible;
+  padding: 1.35rem;
+}
+
+.login-shell::before {
+  inset: 0.45rem;
+}
+
+@media (min-width: 640px) {
+  .login-shell {
+    padding: 1.75rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .login-shell {
+    padding: 2.25rem 2.5rem;
+  }
+
+  .login-form-panel {
+    box-shadow: 0 12px 30px rgba(15, 31, 26, 0.08);
+  }
+}
+
+.ticket-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0.6rem;
+  border: 1.5px dashed rgba(196, 146, 42, 0.4);
+  border-radius: 0.85rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ticket-shell::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -12%;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--surface-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.ticket-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.scratch-panel {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(15, 31, 26, 0.08);
+  background: linear-gradient(180deg, #ffffff 0%, var(--ticket-shade) 100%);
+  padding: 0.95rem;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rise-in 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow: 0 8px 20px rgba(15, 31, 26, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  overflow: visible;
+}
+
+.scratch-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(15, 31, 26, 0.1);
+  border-color: rgba(46, 196, 160, 0.35);
+}
+
+.scratch-panel--done {
+  border-color: rgba(46, 196, 160, 0.45);
+  box-shadow:
+    0 8px 20px rgba(15, 31, 26, 0.06),
+    inset 0 0 0 1px rgba(46, 196, 160, 0.2);
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  overflow: visible;
+}
+
+.status-chip--hidden {
+  background: #e8edf0;
+  color: #51606a;
+}
+
+.status-chip--revealed {
+  background: rgba(46, 196, 160, 0.18);
+  color: #0f6b55;
+}
+
+.status-chip::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.progress-track {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgba(15, 31, 26, 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--felt-mid), var(--accent));
+  transition: width 400ms ease;
+}
+
+.admin-panel {
+  border-radius: 1.1rem;
+  border: 1px solid rgba(230, 184, 77, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), transparent 40%),
+    var(--ticket);
+  color: var(--ink);
+  padding: 1.35rem;
+  box-shadow: 0 18px 44px rgba(8, 47, 39, 0.24);
+}
+
+.admin-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.admin-panel-title::before {
+  content: "";
+  width: 0.35rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold), var(--accent));
+}
+
+.admin-input {
+  width: 100%;
+  border-radius: 0.55rem;
+  border: 1.5px solid var(--ink-faint);
+  background: #ffffff;
+  padding: 0.7rem 0.8rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.admin-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(46, 196, 160, 0.2);
+}
+
+.admin-button,
+.admin-button-secondary,
+.btn-primary {
+  border-radius: 0.55rem;
+  padding: 0.75rem 1.05rem;
+  font-weight: 700;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, opacity 140ms ease;
+}
+
+.admin-button,
+.btn-primary {
+  background: linear-gradient(135deg, var(--felt-mid) 0%, var(--felt-deep) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(8, 47, 39, 0.28);
+}
+
+.admin-button:hover,
+.admin-button-secondary:hover,
+.btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}
+
+.admin-button:disabled,
+.admin-button-secondary:disabled,
+.btn-primary:disabled {
+  opacity: 0.55;
+  transform: none;
+}
+
+.admin-button-secondary {
+  background: transparent;
+  border: 1.5px solid var(--felt-mid);
+  color: var(--felt-deep);
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 0.55rem;
+  border: 1.5px solid var(--ink-faint);
+  background: #ffffff;
+  padding: 0.75rem 0.85rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field-input:focus {
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 3px rgba(230, 184, 77, 0.25);
+}
+
+.alert-error {
+  border-radius: 0.55rem;
+  border: 1px solid #f5b5a8;
+  background: #fff1ed;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.875rem;
+  color: #9b2c1a;
+}
+
+.alert-success {
+  border-radius: 0.55rem;
+  border: 1px solid #9fd9c6;
+  background: #e9f9f3;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.875rem;
+  color: #0f5c48;
+}
+
+.id-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.45rem;
+  background: linear-gradient(135deg, var(--felt-mid), var(--felt-deep));
+  padding: 0.35rem 0.7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(8, 47, 39, 0.22);
+}
+
+.score-reveal {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.75), transparent 45%),
+    linear-gradient(160deg, #fff8d6 0%, var(--reveal) 55%, #f6d56a 100%);
+}
+
+.admin-header-card {
+  border-radius: 1.1rem;
+  border: 1px solid rgba(230, 184, 77, 0.35);
+  background:
+    linear-gradient(120deg, rgba(46, 196, 160, 0.16), transparent 42%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 60%),
+    rgba(8, 47, 39, 0.45);
+  padding: 1.25rem 1.4rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.table-wrap {
+  max-height: 28rem;
+  overflow: auto;
+  border-radius: 0.7rem;
+  border: 1.5px solid var(--ink-faint);
+  background: #ffffff;
+}
+
+.table-wrap thead {
+  position: sticky;
+  top: 0;
+  background: var(--ticket-shade);
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.table-row-active {
+  background: linear-gradient(90deg, rgba(46, 196, 160, 0.18), rgba(230, 184, 77, 0.12));
+}
+
+@keyframes rise-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.confetti-burst {
+  pointer-events: none;
+  position: absolute;
+  inset: -1rem;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 18% 28%, #ffd166 0 5px, transparent 6px),
+    radial-gradient(circle at 72% 18%, #ff7a59 0 6px, transparent 7px),
+    radial-gradient(circle at 38% 72%, #2ec4a0 0 5px, transparent 6px),
+    radial-gradient(circle at 86% 58%, #3b8ea5 0 6px, transparent 7px),
+    radial-gradient(circle at 55% 38%, #e6b84d 0 5px, transparent 6px);
+  animation: confetti-fade 2.8s ease forwards;
+}
+
+@keyframes confetti-fade {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px) scale(1.05);
+  }
+}
+
+@media (min-width: 640px) {
+  .ticket-shell {
+    padding: 2rem 2.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-panel,
+  .confetti-burst {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .scratch-panel:hover,
+  .admin-button:hover,
+  .btn-primary:hover {
+    transform: none;
+  }
+}
